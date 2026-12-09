@@ -1,84 +1,98 @@
 # KinoLabs
 
-Software that turns a scientist's lab procedure into an investable plant design:
-flowsheet, mass and energy balance, sized equipment, CAPEX, OPEX, minimum selling
-price and carbon footprint. **Every number traces back to an equation or a source.**
+**KinoLabs turns a scientist's lab recipe into a plan for a real factory.**
 
-Bright SCIdea 2027 · Haidar, Qiyun and Kav · University of Nottingham
+You paste in a lab procedure, written in plain English, and say how much you want to make. KinoLabs gives back a report on the plant you would need to build:
 
-## This week: bioethanol prototype (Thu 10 – Wed 16 Dec)
+- what the process looks like, step by step
+- which machines you need, and how big they are
+- what it costs to build and to run
+- the lowest price you could sell the product at and still break even
+- how much CO2 it produces
 
-One process done properly: bioethanol by fermentation. AI reads the procedure;
-deterministic Python computes every number, so the same procedure always gives the
-same plant and the same price.
+Every number in the report shows where it came from, so anyone can check it.
 
-```
-Lab procedure (plain English)
-  │
-  ▼  1 · Reader (AI)                 src/kinolabs/reader.py      Thu 10
-ProcessSpec                          src/kinolabs/spec.py
-  │  ── deterministic from here ──
-  ▼  2 · Flowsheet + mass balance    src/kinolabs/engine/flowsheet.py   Fri 11
-  ▼  3 · Energy + thermodynamics     src/kinolabs/engine/energy.py      Sat 12
-  ▼  4 · Sizing + economics          engine/sizing.py, economics.py     Sun 13
-  ▼  5 · Carbon + report             carbon.py, report/                 Mon 14
-Investor-ready report ──▶ 6 · Validation (CHEE3006, published study, ChatGPT x3)  Tue 15
-Demo page                            src/kinolabs/app.py                Wed 16
-```
+Made by Haidar, Qiyun and Kav at the University of Nottingham, for the SCI Bright SCIdea 2027 competition.
 
-Tasks live in [Issues](../../issues) under the **Prototype** milestone.
+---
 
-| Workstream | Covers | Owner |
+## How it works
+
+1. **Read the recipe.** AI reads the lab procedure and picks out the key facts: what goes in, which microbe does the work, the temperature, the yield and how much product is wanted. This is the only step that uses AI.
+2. **Design the plant.** Standard engineering calculations work out what flows where and how much energy each step needs.
+3. **Size and cost it.** The machines are sized and priced, then we work out running costs and the break-even selling price.
+4. **Count the carbon.** We add up the emissions from energy use and the CO2 the process gives off.
+5. **Write the report.** Everything goes into one report, with a source next to every number.
+
+**Why not just ask a chatbot?** Ask a chatbot the same question twice and you get two different answers. KinoLabs only uses AI to *read* the recipe. Every number after that comes from engineering maths, so the same recipe always gives the same plant and the same price.
+
+---
+
+## This week's goal
+
+By **Wednesday 16 December** we will have a working prototype for one process: **making ethanol by fermentation**.
+
+We're starting with one process on purpose. Doing one properly is our answer to "why not ChatGPT?", and we can check our results against our own university design project and published studies.
+
+The prototype becomes the live demo for the final in London on 23 March, and the evidence behind the business plan due 22 January.
+
+### Day by day
+
+| Day | What we finish | How we know it works |
 |---|---|---|
-| Engine | Flowsheet, mass and energy balance, thermodynamics, sizing | Haidar |
-| Reader and demo | AI reader, spec format, web page, recording | Qiyun or Kav |
-| Money, carbon and proof | Costing, economics, carbon, report, validation, ChatGPT test | Qiyun or Kav |
+| Thu 10 Dec | The AI reads a procedure and fills in the key facts | Three differently worded versions of the same procedure give the same facts |
+| Fri 11 Dec | The plant layout and material flows | Everything that goes in comes out, to within 0.1% |
+| Sat 12 Dec | Energy use and the distillation steps | The energy adds up, to within 1% |
+| Sun 13 Dec | Machine sizes, costs and the break-even price | Every cost says which method, year and price index it used |
+| Mon 14 Dec | Carbon footprint and the PDF report | Every number in the report names its source |
+| Tue 15 Dec | Checking our answers | Our costs land within 30% of our university design and a published study |
+| Wed 16 Dec | A simple web page and a 3-minute demo video | Someone outside the team can use it without help |
 
-### Done means
+### Who does what
 
-- [ ] **Balances close.** Mass within 0.1%, energy within 1%, every run.
-- [ ] **Same input, same answer.** One procedure, three wordings, identical CAPEX.
-- [ ] **Close to reality.** CAPEX and MESP within 30% (AACE Class 4) of CHEE3006 and a published study.
-- [ ] **Every number checkable.** Any figure in the report shows where it came from.
-- [ ] **Beats the chatbot.** ChatGPT x3 recorded side by side with ours.
+| Area | What it covers | Who |
+|---|---|---|
+| The engine | Plant layout, material and energy flows, machine sizes | Haidar |
+| Reader and demo | Reading the recipe, the web page, the demo video | Qiyun or Kav |
+| Money, carbon and proof | Costs, carbon, the report and checking our answers | Qiyun or Kav |
 
-These are placeholders in `tests/test_done_means.py`; un-skip each one when its piece lands.
+### How we'll know we're done
 
-## Setup
+The prototype is finished when it passes all five of these. Each one answers a question the judges will ask.
 
-Needs [uv](https://docs.astral.sh/uv/) (it installs Python 3.12 for you).
+- [ ] **The sums add up.** Materials balance to within 0.1% and energy to within 1%, every time.
+- [ ] **Same question, same answer.** One procedure written three ways gives exactly the same cost.
+- [ ] **Close to reality.** Our costs are within 30% of our university design and a published study.
+- [ ] **Every number can be checked.** A judge can click any figure in the report and see where it came from.
+- [ ] **Better than a chatbot.** We run the same procedure through ChatGPT three times and show the results side by side with ours.
 
-```bash
-# install uv once:  pip install uv   (or: winget install astral-sh.uv)
-git clone https://github.com/HaidarAlg/kinolabs.git
-cd kinolabs
-uv sync                 # creates .venv from uv.lock: identical on every laptop
-uv run pytest           # offline tests (what CI runs)
-```
+### Not this week
 
-For the reader, sign in to the Claude API once: `ant auth login` (or put
-`ANTHROPIC_API_KEY=...` in a `.env` file, see `.env.example`). Then:
+- Any process other than ethanol (solvents and carbon capture come later)
+- User accounts, payments or putting it online (the demo runs on a laptop)
+- Detailed equipment design (rough estimates are enough at this stage)
+- Sign-off from a chartered engineer (that comes later in the business plan)
 
-```bash
-uv run pytest -m live                         # reader test: three wordings -> one spec
-uv run streamlit run src/kinolabs/app.py      # demo page
-```
+---
 
-In VS Code, pick `.venv` as the interpreter; notebooks for exploring go in `notebooks/`.
+## Where things live
 
-**PDF report on Windows:** WeasyPrint needs GTK. Install the
-[GTK3 runtime](https://github.com/tschoonj/GTK-for-Windows-Runtime-Environment-Installer/releases)
-or skip PDF output locally; everything else works without it.
+- **Tasks:** each day's work is a ticket in the [Issues](../../issues) tab. Tick things off as you go.
+- **The shared "facts" list:** the list of facts the reader pulls out of a procedure is something all three areas rely on. We agree it together on Thursday, and after that any change is discussed first.
+- **Automatic checks:** every time someone uploads changes, GitHub runs our tests automatically and shows a green tick or a red cross.
 
-## Working together
+---
 
-- Branch off `main`, open a PR, let CI go green, merge. Don't push straight to `main`.
-- `uv add <package>` to add a dependency, and commit `uv.lock` with it.
-- The spec format (`src/kinolabs/spec.py`) is the contract between workstreams.
-  Change it by PR, with everyone tagged.
-- Every engine output is a `units.Traced` value: a pint quantity plus its source.
+## Running it on your own laptop
 
-## Not this week
+You only need this if you're working on the code. Ask Haidar if anything gets stuck.
 
-Other processes (solvent separation, amine CO2 capture), accounts, payments, hosting,
-rigorous column design, chartered-engineer sign-off.
+1. Install **uv**, the tool that sets up everything else. On Windows, open a terminal and run `winget install astral-sh.uv`.
+2. Download the project: on this page, click the green **Code** button and follow the steps, or use GitHub Desktop.
+3. Open a terminal in the project folder and run `uv sync`. This installs exactly the same versions on every laptop.
+4. To check everything works, run `uv run pytest`.
+5. To open the demo page, run `uv run streamlit run src/kinolabs/app.py`.
+
+The recipe-reading step needs an API key in a file called `.env`. Copy `.env.example`, rename it to `.env` and paste the key in. Never upload the `.env` file.
+
+**Ground rule:** don't change the main version directly. Make your changes on a separate branch, open a pull request, and wait for the green tick before merging.
