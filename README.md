@@ -53,8 +53,8 @@ The prototype becomes the live demo for the final in London on 23 March, and the
 | Area | What it covers | Who |
 |---|---|---|
 | The engine | Plant layout, material and energy flows, machine sizes | Haidar |
-| Reader and demo | Reading the recipe, the web page, the demo video | Qiyun or Kav |
-| Money, carbon and proof | Costs, carbon, the report and checking our answers | Qiyun or Kav |
+| Reader and demo | Reading the recipe, the web page, the demo video | Kav |
+| Money, carbon and proof | Costs, carbon, the report and checking our answers | Qiyun |
 
 ### How we'll know we're done
 
