@@ -1,0 +1,7 @@
+- Feed: sugarcane juice, 15 wt% sucrose
+- Organism: Saccharomyces cerevisiae
+- Mode: batch
+- Conditions: T = 32 C, pH 4.5, t = 36 h
+- Results: 95 % of sugar consumed; ethanol yield 90 % of the theoretical maximum
+- Product: ethanol at 99.5 wt %
+- Scale: 50 000 t ethanol / yr at 8 000 operating h / yr

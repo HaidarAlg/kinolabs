@@ -1,0 +1,16 @@
+{
+  "process": "bioethanol_fermentation",
+  "feedstock": {"name": "sugarcane juice", "sugar_wt_frac": 0.15, "solids_wt_frac": null},
+  "fermentation": {
+    "organism": "Saccharomyces cerevisiae",
+    "mode": "batch",
+    "temperature_C": 32.0,
+    "pH": 4.5,
+    "duration_h": 36.0,
+    "sugar_conversion_frac": 0.95,
+    "ethanol_yield_frac_of_theoretical": 0.9
+  },
+  "product": {"ethanol_purity_wt_frac": 0.995},
+  "scale": {"ethanol_t_per_yr": 50000.0, "operating_h_per_yr": 8000.0},
+  "reader_notes": []
+}

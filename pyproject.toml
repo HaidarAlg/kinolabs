@@ -1,0 +1,50 @@
+[project]
+name = "kinolabs"
+version = "0.1.0"
+description = "Turn a lab procedure into an investable plant design: flowsheet, balances, equipment, CAPEX/OPEX, carbon. Every number traced."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic",          # AI reader (step 1 only)
+    "pydantic>=2",        # process spec
+    "biosteam",           # flowsheet, balances, sizing, costing (pulls in thermosteam + chemicals)
+    "pint",               # units on every number
+    "jinja2",             # report templates
+    "weasyprint",         # HTML report -> PDF
+    "streamlit",          # demo page
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "ipykernel",          # VS Code notebooks
+]
+
+[tool.uv]
+# numpoly (via biosteam -> chaospy) ships only source builds from 1.3, which need a C
+# compiler on Windows. 1.2.14 is a pure-Python wheel and satisfies chaospy.
+constraint-dependencies = ["numpoly<1.3"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kinolabs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not live'"
+markers = [
+    "live: calls the Claude API (run with: uv run pytest -m live)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]  # long description strings; ruff format handles code width
