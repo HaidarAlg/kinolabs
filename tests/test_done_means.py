@@ -3,12 +3,27 @@
 Each is skipped until its piece lands; un-skip it in the same PR as the code.
 """
 
+from pathlib import Path
+
 import pytest
 
+from kinolabs.engine.balance import check_mass_balance
+from kinolabs.engine.flowsheet import build_flowsheet
+from kinolabs.spec import ProcessSpec
 
-@pytest.mark.skip(reason="Fri 11 / Sat 12 Dec: engine not built yet")
-def test_balances_close():
-    """Mass within 0.1%, energy within 1%, for every run."""
+EXAMPLE = Path(__file__).parents[1] / "examples" / "procedures" / "expected_spec.json"
+
+
+def test_balances_close_mass():
+    """Mass within 0.1%, for every run."""
+    plant = build_flowsheet(ProcessSpec.model_validate_json(EXAMPLE.read_text()))
+    report = check_mass_balance(plant)
+    assert report.closes(1e-3), report.failures()
+
+
+@pytest.mark.skip(reason="Sat 12 Dec: energy balance")
+def test_balances_close_energy():
+    """Energy within 1%, for every run."""
 
 
 @pytest.mark.skip(reason="Sun 13 Dec: needs economics")

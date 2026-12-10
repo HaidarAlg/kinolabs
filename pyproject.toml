@@ -37,6 +37,10 @@ packages = ["src/kinolabs"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra -m 'not live'"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
 markers = [
     "live: calls the Claude API (run with: uv run pytest -m live)",
 ]
